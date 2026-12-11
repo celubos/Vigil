@@ -1,0 +1,15 @@
+<UserControl x:Class="Vigil.Views.NumberField"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Vigil.Views" Focusable="False">
+    <StackPanel HorizontalAlignment="Right">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Slider x:Name="Track" Width="180" Margin="0,0,16,0" Visibility="Collapsed" />
+            <Button x:Name="Less" Style="{StaticResource StepButton}" Content="{StaticResource IconMinus}" Margin="0,0,4,0" Focusable="False" AutomationProperties.Name="Less" />
+            <TextBox x:Name="Box" Width="56" TextAlignment="Center" MaxLength="4" InputMethod.IsInputMethodEnabled="False" />
+            <Button x:Name="More" Style="{StaticResource StepButton}" Content="{StaticResource IconPlus}" Margin="4,0,0,0" Focusable="False" AutomationProperties.Name="More" />
+            <TextBlock x:Name="UnitText" FontFamily="{StaticResource Ui}" FontSize="13" Foreground="{DynamicResource InkMuted}" VerticalAlignment="Center" Margin="10,0,0,0" />
+        </StackPanel>
+        <v:Note x:Name="Problem" Margin="0,6,0,0" HorizontalAlignment="Right" />
+    </StackPanel>
+</UserControl>

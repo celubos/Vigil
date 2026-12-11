@@ -1,0 +1,10 @@
+<v:SettingsPage x:Class="Vigil.Views.AlarmPage"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel>
+        <v:AlarmBasics x:Name="Basics" />
+        <Button x:Name="Customize" Style="{StaticResource RowButton}" Margin="-12,8,-12,0" Content="Customize alarm" Tag="Its color, words, voice and countdown, and which monitors it shows on." />
+
+    </StackPanel>
+</v:SettingsPage>

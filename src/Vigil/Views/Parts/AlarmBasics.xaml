@@ -1,0 +1,48 @@
+<v:SettingsPage x:Class="Vigil.Views.AlarmBasics"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel>
+        <StackPanel x:Name="Presets" Margin="-10,0,0,0" v:Fx.Group="True" AutomationProperties.Name="Alarm" />
+        <v:Note x:Name="Problem" Margin="0,8,0,0" />
+
+        <DockPanel Margin="0,16,0,6">
+            <TextBlock x:Name="Percent" DockPanel.Dock="Right" FontFamily="{StaticResource Display}" FontWeight="Light" FontSize="26" Foreground="{DynamicResource Ink}" VerticalAlignment="Bottom" />
+            <StackPanel VerticalAlignment="Bottom">
+                <TextBlock Style="{StaticResource FieldLabel}" Margin="0" Text="Volume" />
+                <TextBlock x:Name="Loudness" Style="{StaticResource Help}" Margin="0,2,0,0" />
+            </StackPanel>
+        </DockPanel>
+        <Slider x:Name="Volume" Style="{StaticResource VolumeSlider}" Maximum="100" SmallChange="1" LargeChange="10" TickFrequency="5" IsSnapToTickEnabled="True" AutomationProperties.Name="Volume" />
+        <v:Note x:Name="Ears" Margin="0,8,0,0" />
+
+        <Expander x:Name="Fold" Style="{StaticResource More}">
+            <StackPanel x:Name="Extras">
+                <v:SettingRow x:Name="HoldsRow" Title="Turn it back up" Description="If someone turns the speakers down or mutes them.">
+                    <CheckBox x:Name="Holds" Style="{StaticResource Switch}" />
+                </v:SettingRow>
+                <v:SettingRow Title="Get louder" Description="Starts quiet, and is at its loudest ten seconds later.">
+                    <CheckBox x:Name="Rises" Style="{StaticResource Switch}" />
+                </v:SettingRow>
+                <v:SettingRow x:Name="DelayRow" Title="Silence first" Description="Time to get your PIN right before it sounds.">
+                    <v:NumberField x:Name="Wait" Unit="seconds" />
+                </v:SettingRow>
+                <StackPanel x:Name="Looks">
+                    <v:SettingRow Title="Alarm color" Stacked="True">
+                        <v:ColorField x:Name="Tint" />
+                    </v:SettingRow>
+                    <v:SettingRow x:Name="WhereRow" Title="Where it shows">
+                        <StackPanel Orientation="Horizontal" v:Fx.Group="True">
+                            <RadioButton x:Name="EveryScreen" Style="{StaticResource Segment}" Content="Every monitor" />
+                            <RadioButton x:Name="MainScreen" Style="{StaticResource Segment}" Content="Only the main one" Margin="0" />
+                        </StackPanel>
+                    </v:SettingRow>
+                    <v:SettingRow Title="Headline" Stacked="True" Last="True">
+                        <TextBox x:Name="Headline" FontFamily="{StaticResource Ui}" v:Fx.Hint="ACCESS DENIED" />
+                    </v:SettingRow>
+                    <Button x:Name="Everything" Style="{StaticResource LinkButton}" Margin="0,4,0,8" Content="Customize everything about it" />
+                </StackPanel>
+            </StackPanel>
+        </Expander>
+    </StackPanel>
+</v:SettingsPage>

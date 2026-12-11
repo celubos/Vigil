@@ -1,0 +1,11 @@
+<UserControl x:Class="Vigil.Views.ExpiryPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Vigil.Views" Focusable="False">
+    <StackPanel x:Name="All" Margin="-8,0,0,0" v:Fx.Group="True">
+        <v:Choice Tag="LockWindows" Content="Lock Windows" Description="Brings up the Windows lock screen. Nothing closes." />
+        <v:Choice Tag="KeepAlarm" Content="Keep the alarm going" Description="The alarm runs until you unlock. Nothing closes." />
+        <v:Choice Tag="SignOut" Content="Sign out" Description="Apps close without saving." Caution="True" />
+        <v:Choice Tag="ShutDown" Content="Shut down" Description="Apps close without saving." Caution="True" />
+    </StackPanel>
+</UserControl>

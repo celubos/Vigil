@@ -1,0 +1,21 @@
+name: Bug
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Vigil version
+      description: In Settings > About
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: From Settings > General > Log. Take out anything private first.
+      render: text

@@ -1,0 +1,13 @@
+# Text is LF in the repository and on disk, whatever core.autocrlf says. This is what stops Git's line-ending warnings.
+* text=auto eol=lf
+
+# cmd.exe can miss labels in a file with LF endings.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+*.png binary
+*.ico binary
+*.mp3 binary
+*.wav binary
+*.dll binary
+*.exe binary

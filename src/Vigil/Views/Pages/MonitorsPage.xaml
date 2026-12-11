@@ -1,0 +1,12 @@
+<v:SettingsPage x:Class="Vigil.Views.MonitorsPage"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel Margin="0,12,0,0">
+        <v:MonitorPicker x:Name="Picker" />
+        <TextBlock Style="{StaticResource Section}" Text="Unlock prompt" />
+        <v:SettingRow Title="Go dark after" Description="How long the prompt stays up with nobody touching anything." Last="True">
+            <v:NumberField x:Name="Idle" Slides="True" Unit="seconds" />
+        </v:SettingRow>
+    </StackPanel>
+</v:SettingsPage>

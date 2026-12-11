@@ -1,0 +1,10 @@
+name: Idea
+description: Something Vigil could do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What's your idea?
+    validations:
+      required: true

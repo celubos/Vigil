@@ -1,0 +1,19 @@
+<v:SettingsPage x:Class="Vigil.Views.AboutPage"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel>
+        <TextBlock Style="{StaticResource Body}" Margin="0,4,0,20" Text="Locks this PC while its work keeps running." />
+        <v:SettingRow Title="Protects against" Description="People near this PC seeing your screens or using your keyboard and mouse." />
+        <v:SettingRow Title="Doesn't protect against" Description="Anyone who restarts the PC, takes its drives out, or knows your Windows password." />
+        <v:SettingRow Title="Version">
+            <TextBlock x:Name="Version" FontFamily="{StaticResource Code}" FontSize="13" Foreground="{DynamicResource Ink}" />
+        </v:SettingRow>
+        <v:SettingRow Title="Source code" Description="github.com/celubos/Vigil">
+            <Button x:Name="Code" Style="{StaticResource QuietButton}" Content="Open" AutomationProperties.Name="Open the source code" />
+        </v:SettingRow>
+        <v:SettingRow Title="License" Description="Free software. Use it, change it and share it, as long as your version stays open too. It comes with no warranty." Last="True">
+            <TextBlock FontFamily="{StaticResource Ui}" FontSize="13" Foreground="{DynamicResource InkMuted}" Text="GPL 3.0" />
+        </v:SettingRow>
+    </StackPanel>
+</v:SettingsPage>

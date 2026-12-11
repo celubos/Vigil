@@ -1,0 +1,11 @@
+<v:SettingsPage x:Class="Vigil.Views.CameraPage"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel>
+        <v:SettingRow x:Name="OnRow" Title="Record the camera" Description="Films whoever sets off the alarm.">
+            <CheckBox x:Name="On" Style="{StaticResource Switch}" />
+        </v:SettingRow>
+        <v:CameraPart x:Name="Details" v:Fx.Arrives="True" />
+    </StackPanel>
+</v:SettingsPage>

@@ -1,0 +1,28 @@
+<v:SettingsPage x:Class="Vigil.Views.AlertsPart"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel>
+        <v:SettingRow Title="Also tell me when" Description="You always hear about the alarm, and anyone trying to get past the lock." Stacked="True">
+            <StackPanel>
+                <CheckBox x:Name="WrongTry" Style="{StaticResource Check}" Content="Someone gets it wrong" />
+                <CheckBox x:Name="Touched" Style="{StaticResource Check}" Margin="0,10,0,0" Content="Someone touches the keyboard or mouse" />
+                <CheckBox x:Name="Locked" Style="{StaticResource Check}" Margin="0,10,0,0" Content="It's locked" />
+                <CheckBox x:Name="Unlocked" Style="{StaticResource Check}" Margin="0,10,0,2" Content="It's unlocked" />
+            </StackPanel>
+        </v:SettingRow>
+        <v:SettingRow Title="Call this PC" Description="In the messages.">
+            <TextBox x:Name="PcName" Width="260" FontFamily="{StaticResource Ui}" />
+        </v:SettingRow>
+        <v:SettingRow Title="The alarm message" Stacked="True">
+            <TextBox x:Name="Words" FontFamily="{StaticResource Ui}" v:Fx.Hint="The usual: someone's trying to get into this PC." />
+        </v:SettingRow>
+        <v:SettingRow x:Name="PingRow" Title="Ping" Description="Who Discord makes a noise for when the alarm goes off." Last="True">
+            <StackPanel x:Name="Ping" Orientation="Horizontal" v:Fx.Group="True">
+                <RadioButton Style="{StaticResource Segment}" Content="Nobody" />
+                <RadioButton Style="{StaticResource Segment}" Content="@here" />
+                <RadioButton Style="{StaticResource Segment}" Content="@everyone" Margin="0" />
+            </StackPanel>
+        </v:SettingRow>
+    </StackPanel>
+</v:SettingsPage>

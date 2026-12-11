@@ -1,0 +1,15 @@
+<v:SettingsPage x:Class="Vigil.Views.AppearancePage"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel Margin="0,8,0,0">
+        <TextBlock Style="{StaticResource Section}" Text="Theme" Margin="0,0,0,12" />
+        <v:ThemePicker x:Name="Picker" Columns="6" />
+        <v:SettingRow Title="Accent" Description="Edges, buttons and small text." Stacked="True" Last="True">
+            <v:ColorField x:Name="Accent" />
+        </v:SettingRow>
+
+        <TextBlock Style="{StaticResource Section}" Margin="0,24,0,0" Text="Lock screen" />
+        <v:ScreenPart x:Name="Lock" />
+    </StackPanel>
+</v:SettingsPage>

@@ -1,0 +1,23 @@
+<v:SettingsPage x:Class="Vigil.Views.TriggersPart"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel>
+        <TextBlock x:Name="Heading" Style="{StaticResource Section}" Margin="0,8,0,0" Text="What else sets it off" />
+        <v:SettingRow x:Name="UsbRow" Title="Something's plugged in to USB" Description="A drive, a phone, anything, while it's locked." Stacked="True">
+            <StackPanel x:Name="Usb" Orientation="Horizontal" v:Fx.Group="True">
+                <RadioButton Style="{StaticResource Segment}" Content="Nothing" />
+                <RadioButton Style="{StaticResource Segment}" Content="Alert me" />
+                <RadioButton Style="{StaticResource Segment}" Content="Sound the alarm" />
+            </StackPanel>
+        </v:SettingRow>
+        <v:SettingRow x:Name="ChargerRow" Title="The charger's pulled out" Description="So it's harder to walk off with." Stacked="True">
+            <StackPanel x:Name="Charger" Orientation="Horizontal" v:Fx.Group="True">
+                <RadioButton Style="{StaticResource Segment}" Content="Nothing" />
+                <RadioButton Style="{StaticResource Segment}" Content="Alert me" />
+                <RadioButton Style="{StaticResource Segment}" Content="Sound the alarm" />
+            </StackPanel>
+        </v:SettingRow>
+        <v:Note x:Name="NoLink" Margin="0,8,0,8" />
+    </StackPanel>
+</v:SettingsPage>

@@ -1,0 +1,31 @@
+<v:SettingsPage x:Class="Vigil.Views.UnlockPart"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel>
+        <v:SettingRow x:Name="AutoRow" Title="Unlock without Enter" Description="As soon as the last digit is typed.">
+            <CheckBox x:Name="Auto" Style="{StaticResource Switch}" />
+        </v:SettingRow>
+        <v:SettingRow Title="Hide what's typed" Description="Not even dots, so nobody can count them.">
+            <CheckBox x:Name="Hide" Style="{StaticResource Switch}" />
+        </v:SettingRow>
+        <v:SettingRow x:Name="SecondRow" Title="A second PIN" Last="True">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="AddSecond" Style="{StaticResource QuietButton}" Content="Add" />
+                <Button x:Name="RemoveSecond" Style="{StaticResource QuietButton}" Content="Remove" Margin="8,0,0,0" />
+            </StackPanel>
+        </v:SettingRow>
+        <StackPanel x:Name="SecondPart" Visibility="Collapsed" v:Fx.Arrives="True" Margin="0,0,0,12">
+            <TextBlock x:Name="NewLabel" Style="{StaticResource FieldLabel}" />
+            <v:SecretBox x:Name="New" />
+            <TextBlock x:Name="AgainLabel" Style="{StaticResource NextFieldLabel}" />
+            <v:SecretBox x:Name="Again" />
+            <v:Note x:Name="Problem" Margin="0,8,0,0" />
+            <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                <Button x:Name="SaveSecond" Style="{StaticResource AccentButton}" Content="Save" />
+                <Button x:Name="CancelSecond" Style="{StaticResource QuietButton}" Content="Cancel" Margin="8,0,0,0" IsCancel="True" />
+            </StackPanel>
+        </StackPanel>
+        <v:Note x:Name="NotTold" Margin="0,0,0,8" />
+    </StackPanel>
+</v:SettingsPage>

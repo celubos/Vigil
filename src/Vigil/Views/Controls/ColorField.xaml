@@ -1,0 +1,12 @@
+<UserControl x:Class="Vigil.Views.ColorField"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Vigil.Views" Focusable="False">
+    <StackPanel>
+        <DockPanel LastChildFill="False">
+            <TextBox x:Name="Hex" DockPanel.Dock="Right" Width="96" MaxLength="7" />
+            <StackPanel x:Name="Swatches" Orientation="Horizontal" v:Fx.Group="True" />
+        </DockPanel>
+        <v:Note x:Name="Words" Margin="0,8,0,0" />
+    </StackPanel>
+</UserControl>

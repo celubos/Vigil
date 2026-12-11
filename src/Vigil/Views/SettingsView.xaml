@@ -1,0 +1,91 @@
+<UserControl x:Class="Vigil.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Vigil.Views" Focusable="False">
+    <Grid Background="{DynamicResource Surface}">
+        <Grid x:Name="Main" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="208" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Background="{DynamicResource Rail}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ListBox x:Name="Nav" Style="{StaticResource Nav}" Margin="8,12,8,0" AutomationProperties.Name="Pages">
+                    <ListBoxItem Content="Security" Tag="{StaticResource IconShield}" />
+                    <ListBoxItem Content="Alarm" Tag="{StaticResource IconBell}" />
+                    <ListBoxItem Content="Alerts" Tag="{StaticResource IconMail}" />
+                    <ListBoxItem Content="Camera" Tag="{StaticResource IconCamera}" />
+                    <ListBoxItem Content="Monitors" Tag="{StaticResource IconMonitor}" />
+                    <ListBoxItem Content="Appearance" Tag="{StaticResource IconLook}" />
+                    <ListBoxItem Content="General" Tag="{StaticResource IconSliders}" />
+                    <ListBoxItem Content="About" Tag="{StaticResource IconInfo}" />
+                </ListBox>
+                <Button x:Name="LockNow" Grid.Row="1" Style="{StaticResource AccentButton}" Margin="12" AutomationProperties.Name="Lock now">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource Icon}" Data="{StaticResource IconLock}" Stroke="{DynamicResource InkBright}" Margin="0,0,8,0" />
+                        <TextBlock Text="Lock now" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border x:Name="HeadLine" Grid.RowSpan="2" VerticalAlignment="Bottom" Height="1" Background="{DynamicResource Line}" Opacity="0" />
+                <Grid Margin="32,20,32,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="640" />
+                    </Grid.ColumnDefinitions>
+                    <DockPanel>
+                        <Button x:Name="BackTo" Style="{StaticResource IconButton}" Content="{StaticResource IconBack}" Margin="-8,2,6,0" Foreground="{DynamicResource Ink}" Visibility="Collapsed" />
+                        <v:Note x:Name="SavedNote" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,8,0,0" Opacity="0" MaxWidth="320" />
+                        <TextBlock x:Name="PageTitle" Style="{StaticResource Heading}" />
+                    </DockPanel>
+                </Grid>
+                <Grid Grid.Row="1" Margin="32,0,32,16" x:Name="PinnedPart" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="640" />
+                    </Grid.ColumnDefinitions>
+                    <ContentControl x:Name="Pinned" Focusable="False" />
+                </Grid>
+                <ScrollViewer x:Name="Scroll" Grid.Row="2" Style="{StaticResource PageScroll}">
+                    <Grid Margin="32,2,32,32">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="640" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel x:Name="Sheet">
+                            <ContentControl x:Name="Page" Focusable="False" />
+                            <v:ResetBar x:Name="Reset" Margin="0,32,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <StackPanel x:Name="Gate" Width="300" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24,0,24,32">
+            <TextBlock Style="{StaticResource Heading}" Text="Settings" />
+            <TextBlock x:Name="GateWords" Style="{StaticResource Intro}" Margin="0,6,0,16" Text="Enter your PIN to change them." />
+            <v:SecretBox x:Name="GateBox" />
+            <v:Note x:Name="GateNote" Margin="0,8,0,0" />
+            <DockPanel Margin="0,16,0,0" LastChildFill="False">
+                <Button x:Name="GateOpen" Style="{StaticResource AccentButton}" Content="Open" IsDefault="True" />
+                <Button x:Name="GateLock" DockPanel.Dock="Right" Style="{StaticResource QuietButton}" Content="Lock now" />
+            </DockPanel>
+            <Button x:Name="Forgot" Style="{StaticResource LinkButton}" Margin="0,24,0,0" Content="Forgot it?" />
+            <StackPanel x:Name="ForgotPart" Margin="0,24,0,0" Visibility="Collapsed">
+                <TextBlock x:Name="ForgotWords" Style="{StaticResource Body}" />
+                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                    <Button x:Name="ForgotGo" Style="{StaticResource QuietButton}" Content="Lock Windows" />
+                    <Button x:Name="ForgotNo" Style="{StaticResource QuietButton}" Content="Cancel" Margin="8,0,0,0" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

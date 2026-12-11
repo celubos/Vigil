@@ -1,0 +1,35 @@
+<UserControl x:Class="Vigil.Views.DiscordGuide"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Vigil.Views" Focusable="False">
+    <StackPanel>
+        <DockPanel>
+            <TextBlock x:Name="Where" DockPanel.Dock="Right" Style="{StaticResource Help}" Margin="16,0,0,0" />
+            <TextBlock x:Name="Do" Style="{StaticResource Section}" Margin="0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        </DockPanel>
+        <TextBlock x:Name="Why" Style="{StaticResource Help}" FontSize="13" Margin="0,4,0,16" />
+        <v:DiscordPicture x:Name="Picture" MaxWidth="540" HorizontalAlignment="Left" Margin="0,0,0,16" />
+        <StackPanel x:Name="StartPart" Orientation="Horizontal">
+            <Button x:Name="OpenDiscord" Style="{StaticResource QuietButton}" Content="Open Discord" />
+            <Button x:Name="HaveOne" Style="{StaticResource LinkButton}" Content="I already have a server for this" Margin="16,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel x:Name="PastePart">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="LinkBox" v:Fx.Hint="https://discord.com/api/webhooks/" AutomationProperties.Name="Discord link" MaxLength="300" />
+                <Button x:Name="SendTest" Grid.Column="1" Style="{StaticResource QuietButton}" Content="Send a test" Margin="8,0,0,0" MinWidth="104" />
+            </Grid>
+            <v:Note x:Name="LinkNote" Margin="0,8,0,0" />
+            <StackPanel x:Name="AskPart" Margin="0,16,0,0" Visibility="Collapsed">
+                <TextBlock Style="{StaticResource Body}" Text="Did it arrive in Discord?" />
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button x:Name="Arrived" Style="{StaticResource QuietButton}" Content="Yes" />
+                    <Button x:Name="NotArrived" Style="{StaticResource QuietButton}" Content="No" Margin="8,0,0,0" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

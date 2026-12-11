@@ -1,0 +1,12 @@
+<v:SettingsPage x:Class="Vigil.Views.NotifyPage"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel Margin="0,8,0,0">
+        <v:DiscordGuide x:Name="Guide" />
+        <StackPanel Orientation="Horizontal" Margin="0,28,0,0">
+            <Button x:Name="BackScreen" Style="{StaticResource QuietButton}" Content="Back" />
+            <Button x:Name="NextScreen" Style="{StaticResource AccentButton}" Content="Next" IsDefault="True" MinWidth="96" Margin="8,0,0,0" />
+        </StackPanel>
+    </StackPanel>
+</v:SettingsPage>

@@ -1,0 +1,24 @@
+<v:SettingsPage x:Class="Vigil.Views.AlertsPage"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel>
+        <v:SettingRow x:Name="LinkRow" Title="Alert link" Stacked="True" Description="Where messages go when the alarm goes off: a Discord webhook or an ntfy link. Without one, Vigil never goes online.">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="Link" AutomationProperties.Name="Alert link" v:Fx.Hint="https://" MaxLength="500" />
+                    <Button x:Name="Test" Grid.Column="1" Style="{StaticResource QuietButton}" Content="Send a test" Margin="8,0,0,0" MinWidth="104" />
+                    <Button x:Name="RemoveLink" Grid.Column="2" Style="{StaticResource QuietButton}" Content="Remove" Margin="8,0,0,0" />
+                </Grid>
+                <v:Note x:Name="LinkNote" Margin="0,8,0,0" />
+                <Button x:Name="ShowHow" Style="{StaticResource LinkButton}" Content="Show me how, with Discord" Margin="0,10,0,0" />
+            </StackPanel>
+        </v:SettingRow>
+        <v:AlertsPart x:Name="Details" />
+    </StackPanel>
+</v:SettingsPage>

@@ -1,0 +1,30 @@
+<v:SettingsPage x:Class="Vigil.Views.LockingPart"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel>
+        <v:SettingRow x:Name="ShortcutRow" Title="Desktop shortcut" Description="Opening it locks the PC.">
+            <Grid>
+                <CheckBox x:Name="Shortcut" Style="{StaticResource Switch}" />
+                <Button x:Name="AddShortcut" Style="{StaticResource QuietButton}" Content="Add" />
+                <TextBlock x:Name="HasShortcut" Style="{StaticResource Body}" Text="Added" VerticalAlignment="Center" />
+            </Grid>
+        </v:SettingRow>
+        <v:SettingRow x:Name="KeysRow" Title="Keys that lock" Description="Click the box, then press the ones you want.">
+            <v:HotkeyBox x:Name="Keys" />
+        </v:SettingRow>
+        <v:SettingRow x:Name="AutoRow" Title="Lock by itself" Description="When nobody's touched the PC for a while. Puts Vigil's icon by the clock.">
+            <CheckBox x:Name="Auto" Style="{StaticResource Switch}" />
+        </v:SettingRow>
+        <v:SettingRow x:Name="MinutesRow" Title="After">
+            <v:NumberField x:Name="Minutes" Unit="minutes" />
+        </v:SettingRow>
+        <v:SettingRow x:Name="StartupRow" Title="Start with Windows" Description="Locks as soon as you sign in to Windows.">
+            <CheckBox x:Name="Startup" Style="{StaticResource Switch}" />
+        </v:SettingRow>
+        <v:SettingRow Title="Keep awake" Description="The PC and its screens don't go to sleep while locked." Last="True">
+            <CheckBox x:Name="Awake" Style="{StaticResource Switch}" />
+        </v:SettingRow>
+        <v:Note x:Name="Trouble" Margin="0,4,0,8" />
+    </StackPanel>
+</v:SettingsPage>

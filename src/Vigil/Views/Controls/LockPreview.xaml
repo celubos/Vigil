@@ -1,0 +1,24 @@
+<UserControl x:Class="Vigil.Views.LockPreview"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="False" IsHitTestVisible="False" AutomationProperties.Name="Preview of the lock screen"
+             TextOptions.TextFormattingMode="Ideal">
+    <Viewbox Stretch="Uniform">
+        <Grid x:Name="Screen" Width="480" Height="270" Background="{DynamicResource Board}" ClipToBounds="True">
+            <Image x:Name="Back" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <Rectangle x:Name="Dim" Fill="Black" />
+            <StackPanel x:Name="Clock" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="29,0,0,24">
+                <TextBlock x:Name="Time" FontFamily="Segoe UI" FontWeight="Light" FontSize="38" Foreground="{DynamicResource Ink}" />
+                <TextBlock x:Name="Date" FontFamily="Segoe UI" FontSize="9" Foreground="{DynamicResource InkMuted}" Margin="2,0,0,0" />
+                <TextBlock x:Name="Awake" FontFamily="Consolas" FontSize="7.5" Foreground="{DynamicResource Accent}" Margin="2,5,0,0" Text="awake" />
+            </StackPanel>
+            <TextBlock x:Name="Note" FontFamily="Segoe UI" FontWeight="Light" FontSize="11" Foreground="{DynamicResource Ink}" MaxWidth="300" TextTrimming="CharacterEllipsis"
+                       HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,153" />
+            <StackPanel x:Name="Slot" Width="132" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,128,0,0">
+                <Border x:Name="Box" Height="16" CornerRadius="1" BorderThickness="0.8" Background="{DynamicResource Input}" BorderBrush="{DynamicResource Accent}">
+                    <TextBlock x:Name="Word" Text="Enter PIN" FontFamily="Segoe UI" FontSize="7.5" Foreground="{DynamicResource InkMuted}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Viewbox>
+</UserControl>

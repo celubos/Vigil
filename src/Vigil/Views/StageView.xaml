@@ -1,0 +1,57 @@
+<UserControl x:Class="Vigil.Views.StageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Black" Focusable="False"
+             TextOptions.TextFormattingMode="Ideal" UseLayoutRounding="False">
+    <Grid x:Name="Root" Opacity="0" Visibility="Hidden">
+        <Grid.Background>
+            <SolidColorBrush x:Name="StageFill" Color="{StaticResource BoardColor}" />
+        </Grid.Background>
+
+        <Viewbox Stretch="Uniform">
+            <Grid x:Name="Frame" Width="1600" Height="900">
+
+                <StackPanel x:Name="ClockGroup" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="96,0,0,88">
+                    <TextBlock x:Name="Time" FontFamily="{StaticResource Display}" FontWeight="Light" FontSize="80" Foreground="{StaticResource Ink}" />
+                    <TextBlock x:Name="Date" FontFamily="{StaticResource Ui}" FontSize="13.5" Foreground="{StaticResource InkMuted}" Margin="4,4,0,0" />
+                    <TextBlock x:Name="Status" FontFamily="{StaticResource Code}" FontSize="10" Foreground="{StaticResource Accent}" Margin="4,12,0,0" Text="awake" />
+                </StackPanel>
+
+                <Border x:Name="Panel" Background="#B8000000" CornerRadius="3" HorizontalAlignment="Center" VerticalAlignment="Top" Visibility="Collapsed" />
+
+                <Viewbox x:Name="BigHeadline" StretchDirection="DownOnly" MaxWidth="1240" HorizontalAlignment="Center" VerticalAlignment="Top" Visibility="Collapsed">
+                    <TextBlock x:Name="BigHeadlineText" FontFamily="{StaticResource Display}" FontWeight="Light" FontSize="72" Foreground="{StaticResource InkBright}" />
+                </Viewbox>
+
+                <TextBlock x:Name="NoteText" FontFamily="{StaticResource Display}" FontWeight="Light" FontSize="24" Foreground="{StaticResource Ink}" MaxWidth="900" TextWrapping="Wrap" TextAlignment="Center"
+                           HorizontalAlignment="Center" VerticalAlignment="Bottom" Visibility="Collapsed" />
+
+                <TextBlock x:Name="Count" FontFamily="{StaticResource Display}" FontWeight="Light" FontSize="150" Foreground="{StaticResource InkBright}"
+                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,231,0,0" Visibility="Collapsed" />
+
+                <TextBlock x:Name="LockNote" FontFamily="{StaticResource Ui}" FontSize="10.5" Foreground="{StaticResource InkMuted}"
+                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,447,0,0" Visibility="Collapsed"
+                           Text="Locked. Everything keeps running." />
+
+                <StackPanel x:Name="SlotGroup" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,440,0,0" Width="280">
+                    <Border x:Name="PinBox" Height="30" CornerRadius="1.25" Background="{StaticResource Input}" BorderBrush="{StaticResource Accent}" BorderThickness="0.625">
+                        <Grid Margin="10,0">
+                            <TextBlock x:Name="Placeholder" FontFamily="{StaticResource Ui}" FontSize="11.5" Foreground="{StaticResource InkMuted}" VerticalAlignment="Center" Text="Enter PIN" />
+                            <TextBlock x:Name="Dots" FontFamily="{StaticResource Code}" FontSize="12" Foreground="{StaticResource Ink}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <TextBlock x:Name="Hint" FontFamily="{StaticResource Ui}" FontSize="10.5" Foreground="{StaticResource InkMuted}" Margin="0,10,0,0" />
+                    <StackPanel x:Name="Warning" Margin="0,10,0,0" Visibility="Collapsed">
+                        <TextBlock x:Name="WarnLine1" FontFamily="{StaticResource Code}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource InkBright}" />
+                        <TextBlock x:Name="WarnLine2" FontFamily="{StaticResource Code}" FontSize="10" Foreground="{StaticResource InkBright}" Margin="0,8,0,0" />
+                        <TextBlock x:Name="WarnLine3" FontFamily="{StaticResource Code}" FontSize="10" Foreground="{StaticResource InkBright}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel x:Name="FinalGroup" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                    <TextBlock x:Name="FinalTitle" FontFamily="{StaticResource Display}" FontWeight="Light" FontSize="40" Foreground="{StaticResource InkBright}" />
+                </StackPanel>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</UserControl>

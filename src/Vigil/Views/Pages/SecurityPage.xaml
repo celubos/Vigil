@@ -1,0 +1,36 @@
+<v:SettingsPage x:Class="Vigil.Views.SecurityPage"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel>
+        <TextBlock Style="{StaticResource Section}" Margin="0,8,0,0" Text="Unlocking" />
+        <v:SettingRow x:Name="SecretRow" Title="PIN" Description="What you type to unlock.">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="ChangeButton" Style="{StaticResource QuietButton}" Content="Change" />
+            </StackPanel>
+        </v:SettingRow>
+        <StackPanel x:Name="ChangePart" Visibility="Collapsed" Margin="0,16,0,8">
+            <v:CredentialForm x:Name="Form" />
+            <TextBlock Style="{StaticResource Help}" Margin="0,16,0,0" Text="There's no way to recover it. If you forget it, Ctrl+Alt+Del and your Windows password get you back in." />
+            <StackPanel Orientation="Horizontal" Margin="0,16,0,8">
+                <Button x:Name="SaveSecret" Style="{StaticResource AccentButton}" Content="Save PIN" />
+                <Button x:Name="CancelSecret" Style="{StaticResource QuietButton}" Content="Cancel" Margin="8,0,0,0" IsCancel="True" />
+            </StackPanel>
+        </StackPanel>
+
+        <v:UnlockPart x:Name="Unlocking" />
+
+        <TextBlock Style="{StaticResource Section}" Text="Wrong tries" />
+        <v:SettingRow x:Name="TriesRow" Title="Tries before the alarm" Description="The third wrong try starts the alarm and a countdown.">
+            <v:NumberField x:Name="Tries" />
+        </v:SettingRow>
+        <v:SettingRow Title="Countdown" Description="Time left to unlock once the alarm starts.">
+            <v:NumberField x:Name="Seconds" Slides="True" Unit="seconds" />
+        </v:SettingRow>
+        <v:SettingRow Title="When it reaches zero" Stacked="True" Last="True">
+            <v:ExpiryPicker x:Name="Expiry" />
+        </v:SettingRow>
+
+        <v:TriggersPart x:Name="Also" Margin="0,24,0,0" />
+    </StackPanel>
+</v:SettingsPage>

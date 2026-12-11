@@ -1,0 +1,12 @@
+<UserControl x:Class="Vigil.Views.HotkeyBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Vigil.Views" Focusable="False">
+    <StackPanel>
+        <Grid Width="220" HorizontalAlignment="Right">
+            <TextBox x:Name="Box" v:Fx.Hint="Press the keys" IsReadOnly="True" IsReadOnlyCaretVisible="False" Cursor="Hand" Foreground="Transparent" ContextMenu="{x:Null}" AutomationProperties.Name="Keys that lock" />
+            <StackPanel x:Name="Caps" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="8,0" IsHitTestVisible="False" />
+        </Grid>
+        <v:Note x:Name="Problem" Margin="0,6,0,0" HorizontalAlignment="Right" />
+    </StackPanel>
+</UserControl>

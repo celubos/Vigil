@@ -1,0 +1,17 @@
+<v:SettingsPage x:Class="Vigil.Views.GeneralPage"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:v="clr-namespace:Vigil.Views">
+    <StackPanel>
+        <TextBlock Style="{StaticResource Section}" Margin="0,8,0,0" Text="Locking" />
+        <v:LockingPart x:Name="Locking" />
+
+        <TextBlock Style="{StaticResource Section}" Margin="0,24,0,0" Text="The rest" />
+        <v:SettingRow Title="RustDesk while locked" Description="Connect from elsewhere and use the PC while it stays locked here. So can anyone with your RustDesk password." Warning="While this is on, screen sharing and recording show your desktop even when Vigil is locked.">
+            <CheckBox x:Name="Remote" Style="{StaticResource Switch}" />
+        </v:SettingRow>
+        <v:SettingRow Title="Log" Description="What Vigil did and when. Your PIN is never in it." Last="True">
+            <Button x:Name="OpenLog" Style="{StaticResource QuietButton}" Content="Open" />
+        </v:SettingRow>
+    </StackPanel>
+</v:SettingsPage>

@@ -1,0 +1,202 @@
+<UserControl x:Class="Vigil.Views.DiscordPicture"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="False" IsHitTestVisible="False" TextOptions.TextFormattingMode="Ideal">
+    <UserControl.Resources>
+        <Style x:Key="Bar" TargetType="Rectangle">
+            <Setter Property="Height" Value="6" />
+            <Setter Property="RadiusX" Value="1" />
+            <Setter Property="RadiusY" Value="1" />
+            <Setter Property="Fill" Value="{DynamicResource Edge}" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style x:Key="Tile" TargetType="Border">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Background" Value="{DynamicResource Input}" />
+        </Style>
+        <Style x:Key="Word" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="Foreground" Value="{DynamicResource InkMuted}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Title" TargetType="TextBlock" BasedOn="{StaticResource Word}">
+            <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+        </Style>
+        <Style x:Key="Target" TargetType="TextBlock" BasedOn="{StaticResource Word}">
+            <Setter Property="Foreground" Value="{DynamicResource InkBright}" />
+        </Style>
+        <Style x:Key="Mark" TargetType="Border">
+            <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Background" Value="{DynamicResource Input}" />
+        </Style>
+        <Style x:Key="Pane" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource Surface}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Edge}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="3" />
+        </Style>
+        <Style x:Key="Pointer" TargetType="Path">
+            <Setter Property="Data" Value="M0,0 L0,15 L3.7,11.6 L6.2,17 L8.6,15.9 L6.2,10.7 L11,10.7 Z" />
+            <Setter Property="Fill" Value="{DynamicResource InkBright}" />
+            <Setter Property="Stroke" Value="#000000" />
+            <Setter Property="StrokeThickness" Value="1" />
+        </Style>
+        <Style x:Key="Badge" TargetType="Border">
+            <Setter Property="Width" Value="16" />
+            <Setter Property="Height" Value="16" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Background" Value="{DynamicResource AccentStrong}" />
+        </Style>
+        <Style x:Key="Digit" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBright}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Line" TargetType="Path">
+            <Setter Property="Stroke" Value="{DynamicResource InkMuted}" />
+            <Setter Property="StrokeThickness" Value="1.2" />
+        </Style>
+    </UserControl.Resources>
+
+    <Viewbox Stretch="Uniform" HorizontalAlignment="Left">
+        <Grid Width="540" Height="216" ClipToBounds="True">
+            <Border Background="{DynamicResource Rail}" />
+            <Grid x:Name="All">
+
+                <Canvas AutomationProperties.Name="Picture: the plus sign under the icons down the left side of Discord">
+                    <Border Style="{StaticResource Tile}" Canvas.Left="14" Canvas.Top="14" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="20" Canvas.Top="56" Width="22" Height="2" />
+                    <Border Style="{StaticResource Tile}" Canvas.Left="14" Canvas.Top="66" />
+                    <Border Style="{StaticResource Tile}" Canvas.Left="14" Canvas.Top="108" />
+                    <Border Style="{StaticResource Mark}" Canvas.Left="12" Canvas.Top="152" Width="38" Height="38" CornerRadius="9">
+                        <Path Data="M16,9 V23 M9,16 H23" Stroke="{DynamicResource AccentText}" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0" Width="32" Height="32" />
+                    </Border>
+                    <Path Style="{StaticResource Pointer}" Canvas.Left="36" Canvas.Top="176" />
+                    <Border Canvas.Left="62" Width="150" Height="216" Background="{DynamicResource Surface}" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="78" Canvas.Top="24" Width="84" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="78" Canvas.Top="62" Width="104" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="78" Canvas.Top="88" Width="72" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="78" Canvas.Top="114" Width="92" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="78" Canvas.Top="140" Width="64" />
+                    <Border Canvas.Left="212" Width="328" Height="216" Background="{DynamicResource Hover}" />
+                    <Ellipse Canvas.Left="232" Canvas.Top="30" Width="26" Height="26" Fill="{DynamicResource Edge}" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="270" Canvas.Top="33" Width="70" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="270" Canvas.Top="47" Width="206" />
+                    <Ellipse Canvas.Left="232" Canvas.Top="82" Width="26" Height="26" Fill="{DynamicResource Edge}" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="270" Canvas.Top="85" Width="54" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="270" Canvas.Top="99" Width="158" />
+                    <Border Canvas.Left="232" Canvas.Top="176" Width="288" Height="24" CornerRadius="3" Background="{DynamicResource Input}" />
+                </Canvas>
+
+                <Canvas AutomationProperties.Name="Picture: three windows one after another. Create My Own, then For me and my friends, then a name and Create">
+                    <Border Style="{StaticResource Pane}" Canvas.Left="14" Canvas.Top="14" Width="156" Height="186">
+                        <StackPanel Margin="12,11,12,0">
+                            <TextBlock Style="{StaticResource Title}" Text="Create Your Server" HorizontalAlignment="Center" Margin="0,0,0,12" />
+                            <Border Style="{StaticResource Mark}" Height="30"><TextBlock Style="{StaticResource Target}" Text="Create My Own" Margin="10,0,0,0" /></Border>
+                            <Border Height="26" CornerRadius="3" Margin="0,8,0,0" BorderBrush="{DynamicResource Edge}" BorderThickness="1"><Rectangle Style="{StaticResource Bar}" Width="44" Margin="10,0,0,0" /></Border>
+                            <Border Height="26" CornerRadius="3" Margin="0,6,0,0" BorderBrush="{DynamicResource Edge}" BorderThickness="1"><Rectangle Style="{StaticResource Bar}" Width="62" Margin="10,0,0,0" /></Border>
+                            <Border Height="26" CornerRadius="3" Margin="0,6,0,0" BorderBrush="{DynamicResource Edge}" BorderThickness="1"><Rectangle Style="{StaticResource Bar}" Width="50" Margin="10,0,0,0" /></Border>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Badge}" Canvas.Left="150" Canvas.Top="43"><TextBlock Style="{StaticResource Digit}" Text="1" /></Border>
+                    <Path Style="{StaticResource Line}" Canvas.Left="174" Canvas.Top="100" Data="M2,2 L8,8 L2,14" />
+
+                    <Border Style="{StaticResource Pane}" Canvas.Left="188" Canvas.Top="14" Width="156" Height="186">
+                        <StackPanel Margin="12,11,12,0">
+                            <TextBlock Style="{StaticResource Title}" Text="Tell Us More" HorizontalAlignment="Center" Margin="0,0,0,12" />
+                            <Border Height="30" CornerRadius="3" BorderBrush="{DynamicResource Edge}" BorderThickness="1"><TextBlock Style="{StaticResource Word}" Text="For a club or community" Margin="8,0,0,0" /></Border>
+                            <Border Style="{StaticResource Mark}" Height="30" Margin="0,8,0,0"><TextBlock Style="{StaticResource Target}" Text="For me and my friends" Margin="8,0,0,0" /></Border>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Badge}" Canvas.Left="324" Canvas.Top="81"><TextBlock Style="{StaticResource Digit}" Text="2" /></Border>
+                    <Path Style="{StaticResource Line}" Canvas.Left="348" Canvas.Top="100" Data="M2,2 L8,8 L2,14" />
+
+                    <Border Style="{StaticResource Pane}" Canvas.Left="362" Canvas.Top="14" Width="162" Height="186">
+                        <Grid Margin="12,11,12,11">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Title}" Text="Customize Your Server" HorizontalAlignment="Center" Margin="0,0,0,10" />
+                                <Ellipse Width="36" Height="36" Stroke="{DynamicResource Outline}" StrokeThickness="1" StrokeDashArray="3 3" />
+                                <TextBlock Style="{StaticResource Word}" Text="Server name" Margin="0,10,0,4" />
+                                <Border Height="24" CornerRadius="3" Background="{DynamicResource Input}"><TextBlock Style="{StaticResource Title}" Text="Vigil" Margin="8,0,0,0" /></Border>
+                            </StackPanel>
+                            <Border Style="{StaticResource Mark}" Width="66" Height="26" HorizontalAlignment="Right" VerticalAlignment="Bottom"><TextBlock Style="{StaticResource Target}" Text="Create" HorizontalAlignment="Center" /></Border>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource Badge}" Canvas.Left="504" Canvas.Top="155"><TextBlock Style="{StaticResource Digit}" Text="3" /></Border>
+                </Canvas>
+
+                <Canvas AutomationProperties.Name="Picture: the gear at the end of the line that says general, in the list of channels">
+                    <Border Style="{StaticResource Tile}" Canvas.Left="14" Canvas.Top="14" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="20" Canvas.Top="56" Width="22" Height="2" />
+                    <Border Style="{StaticResource Tile}" Canvas.Left="14" Canvas.Top="66" />
+                    <Border Style="{StaticResource Tile}" Canvas.Left="14" Canvas.Top="108" />
+                    <Rectangle Canvas.Left="62" Width="222" Height="216" Fill="{DynamicResource Surface}" />
+                    <TextBlock Style="{StaticResource Title}" Canvas.Left="78" Canvas.Top="18" Text="Vigil" />
+                    <TextBlock Style="{StaticResource Word}" Canvas.Left="78" Canvas.Top="54" Text="Text Channels" />
+                    <Border Canvas.Left="70" Canvas.Top="74" Width="206" Height="30" CornerRadius="3" Background="{DynamicResource Input}" />
+                    <TextBlock Style="{StaticResource Target}" Canvas.Left="82" Canvas.Top="81" FontSize="11.5" Text="#  general" />
+                    <Border Style="{StaticResource Mark}" Canvas.Left="246" Canvas.Top="76" Width="26" Height="26">
+                        <Path Style="{StaticResource Line}" Data="{StaticResource IconGear}" Stroke="{DynamicResource AccentText}" Width="16" Height="16" />
+                    </Border>
+                    <Path Style="{StaticResource Pointer}" Canvas.Left="262" Canvas.Top="92" />
+                    <TextBlock Style="{StaticResource Word}" Canvas.Left="78" Canvas.Top="122" Text="Voice Channels" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="96" Canvas.Top="152" Width="56" />
+                    <Rectangle Canvas.Left="284" Width="256" Height="216" Fill="{DynamicResource Hover}" />
+                    <Ellipse Canvas.Left="304" Canvas.Top="30" Width="26" Height="26" Fill="{DynamicResource Edge}" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="342" Canvas.Top="33" Width="70" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="342" Canvas.Top="47" Width="150" />
+                    <Border Canvas.Left="304" Canvas.Top="176" Width="216" Height="24" CornerRadius="3" Background="{DynamicResource Input}" />
+                </Canvas>
+
+                <Canvas AutomationProperties.Name="Picture: Integrations in the list on the left, then the Create Webhook button on the right">
+                    <Rectangle Width="172" Height="216" Fill="{DynamicResource Surface}" />
+                    <TextBlock Style="{StaticResource Word}" Canvas.Left="28" Canvas.Top="18" Text="# GENERAL" />
+                    <TextBlock Style="{StaticResource Word}" Canvas.Left="28" Canvas.Top="46" Text="Overview" />
+                    <TextBlock Style="{StaticResource Word}" Canvas.Left="28" Canvas.Top="74" Text="Permissions" />
+                    <TextBlock Style="{StaticResource Word}" Canvas.Left="28" Canvas.Top="102" Text="Invites" />
+                    <Border Style="{StaticResource Mark}" Canvas.Left="18" Canvas.Top="124" Width="138" Height="28"><TextBlock Style="{StaticResource Target}" Text="Integrations" Margin="9,0,0,0" /></Border>
+                    <Border Style="{StaticResource Badge}" Canvas.Left="148" Canvas.Top="116"><TextBlock Style="{StaticResource Digit}" Text="1" /></Border>
+                    <TextBlock Style="{StaticResource Title}" Canvas.Left="200" Canvas.Top="18" FontSize="13" Text="Integrations" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="200" Canvas.Top="46" Width="250" />
+                    <Border Style="{StaticResource Pane}" Canvas.Left="200" Canvas.Top="70" Width="314" Height="66" Background="{DynamicResource Hover}" />
+                    <Ellipse Canvas.Left="214" Canvas.Top="90" Width="26" Height="26" Fill="{DynamicResource Edge}" />
+                    <TextBlock Style="{StaticResource Title}" Canvas.Left="252" Canvas.Top="86" Text="Webhooks" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="252" Canvas.Top="108" Width="84" />
+                    <Border Style="{StaticResource Mark}" Canvas.Left="388" Canvas.Top="88" Width="112" Height="30"><TextBlock Style="{StaticResource Target}" Text="Create Webhook" HorizontalAlignment="Center" /></Border>
+                    <Border Style="{StaticResource Badge}" Canvas.Left="492" Canvas.Top="80"><TextBlock Style="{StaticResource Digit}" Text="2" /></Border>
+                    <Path Style="{StaticResource Pointer}" Canvas.Left="472" Canvas.Top="106" />
+                </Canvas>
+
+                <Canvas AutomationProperties.Name="Picture: the new webhook, opened by clicking it, and its Copy Webhook URL button">
+                    <Rectangle Width="172" Height="216" Fill="{DynamicResource Surface}" />
+                    <TextBlock Style="{StaticResource Word}" Canvas.Left="28" Canvas.Top="18" Text="# GENERAL" />
+                    <TextBlock Style="{StaticResource Word}" Canvas.Left="28" Canvas.Top="46" Text="Overview" />
+                    <TextBlock Style="{StaticResource Word}" Canvas.Left="28" Canvas.Top="74" Text="Permissions" />
+                    <TextBlock Style="{StaticResource Word}" Canvas.Left="28" Canvas.Top="102" Text="Invites" />
+                    <Border Canvas.Left="18" Canvas.Top="124" Width="138" Height="28" CornerRadius="3" Background="{DynamicResource Input}"><TextBlock Style="{StaticResource Title}" Text="Integrations" Margin="10,0,0,0" /></Border>
+                    <TextBlock Style="{StaticResource Title}" Canvas.Left="200" Canvas.Top="18" FontSize="13" Text="Webhooks" />
+                    <Border Style="{StaticResource Pane}" Canvas.Left="200" Canvas.Top="48" Width="314" Height="152" Background="{DynamicResource Hover}" />
+                    <Border Style="{StaticResource Mark}" Canvas.Left="200" Canvas.Top="48" Width="314" Height="48" />
+                    <Ellipse Canvas.Left="214" Canvas.Top="59" Width="26" Height="26" Fill="{DynamicResource Outline}" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="252" Canvas.Top="62" Width="86" Fill="{DynamicResource InkMuted}" />
+                    <Rectangle Style="{StaticResource Bar}" Canvas.Left="252" Canvas.Top="76" Width="132" />
+                    <Path Style="{StaticResource Line}" Canvas.Left="484" Canvas.Top="66" Data="M2,2 L8,8 L14,2" />
+                    <Border Style="{StaticResource Badge}" Canvas.Left="506" Canvas.Top="40"><TextBlock Style="{StaticResource Digit}" Text="1" /></Border>
+                    <Border Canvas.Left="214" Canvas.Top="110" Width="136" Height="24" CornerRadius="3" Background="{DynamicResource Input}" />
+                    <Border Canvas.Left="362" Canvas.Top="110" Width="138" Height="24" CornerRadius="3" Background="{DynamicResource Input}" />
+                    <Border Style="{StaticResource Mark}" Canvas.Left="214" Canvas.Top="152" Width="130" Height="30"><TextBlock Style="{StaticResource Target}" Text="Copy Webhook URL" HorizontalAlignment="Center" /></Border>
+                    <Border Style="{StaticResource Badge}" Canvas.Left="336" Canvas.Top="144"><TextBlock Style="{StaticResource Digit}" Text="2" /></Border>
+                    <Path Style="{StaticResource Pointer}" Canvas.Left="316" Canvas.Top="172" />
+                </Canvas>
+            </Grid>
+            <Border BorderBrush="{DynamicResource Edge}" BorderThickness="1" />
+        </Grid>
+    </Viewbox>
+</UserControl>
