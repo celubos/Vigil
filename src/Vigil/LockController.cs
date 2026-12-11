@@ -661,12 +661,15 @@ internal sealed class LockController
             if (now - lastReclaim > 400) { lastReclaim = now; ui.BeginInvoke(EnsureForeground); }
             return;
         }
-        if (foreignSince == 0) foreignSince = now;
-        if (now - foreignSince > (Remote.IsElevated(pid) ? 3000 : 15_000))
+        if (foreignSince == 0)
         {
-            string who = Remote.NameOf(pid);
-            Log.Write($"Focus: {who} ({pid}) kept it.");
-            Tamper($"{who} grabbed focus.", alreadyLocked: false);
+            foreignSince = now;
+            Log.Write($"Focus: {Remote.NameOf(pid)} came to the front; taking it back.");
+        }
+        long patience = Remote.IsElevated(pid) ? 3000 : 15_000;
+        if (now - foreignSince > patience)
+        {
+            Tamper($"{Remote.NameOf(pid)} came to the front and wouldn't go.", alreadyLocked: false, title: "A window got in the way");
             return;
         }
         if (now - lastReclaim > 400)
